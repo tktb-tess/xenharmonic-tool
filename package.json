@@ -2,26 +2,22 @@
   "name": "@tktb-tess/xenharmonic-tool",
   "version": "0.6.1",
   "description": "Functions and data in Xenharmonic theory",
-  "author": "Tessyrrhaqt",
-  "license": "MIT",
-  "type": "module",
-  "files": [
-    "dist"
-  ],
   "keywords": [
-    "xenharmonic",
-    "microtonal"
+    "microtonal",
+    "xenharmonic"
   ],
-  "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
-  },
+  "homepage": "https://github.com/tktb-tess/xenharmonic-tool/blob/main/README.md",
+  "license": "MIT",
+  "author": "Tessyrrhaqt",
   "repository": {
     "type": "git",
     "url": "https://github.com/tktb-tess/xenharmonic-tool.git"
   },
-  "homepage": "https://github.com/tktb-tess/xenharmonic-tool/blob/main/README.md",
-  "browser": "./dist/iife/bundle.min.js",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "browser": "./dist/iife/index.iife.js",
   "exports": {
     ".": {
       "import": "./dist/esm/main.js",
@@ -42,10 +38,10 @@
   },
   "scripts": {
     "dev": "vp dev",
-    "build:esm": "vp build",
-    "build:iife": "vp build --config vite.config.iife.ts",
+    "build:esm": "AKN_BUILD_FORMAT=esm vp pack",
+    "build:iife": "AKN_BUILD_FORMAT=iife vp pack",
     "build": "pnpm build:esm && pnpm build:iife",
-    "test": "vp test --run"
+    "test": "vp test"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
@@ -60,6 +56,10 @@
       "version": "12.29.0",
       "onFail": "download"
     }
+  },
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
   },
   "packageManager": "pnpm@12.29.0"
 }

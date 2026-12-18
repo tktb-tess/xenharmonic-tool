@@ -1,4 +1,5 @@
 import { getPrimesLte } from './get_primes_lte';
+import { __set_tag } from './inner';
 import { strictAt } from './strict_at';
 
 function decideLength(i: number) {
@@ -11,15 +12,12 @@ function decideLength(i: number) {
 
 const NAME = 'Val';
 
-declare const __VAL_BRAND__: unique symbol;
+const __VAL_BRAND = Symbol('val');
 
-interface Val {
-  readonly [__VAL_BRAND__]: unknown;
-}
-
-class Val {
+export class Val {
   readonly #val: readonly (readonly [number, number])[];
   static readonly name = NAME;
+  readonly [__VAL_BRAND]: typeof __VAL_BRAND = __VAL_BRAND;
 
   /**
    * create val from array
@@ -89,9 +87,9 @@ class Val {
    * into string from of `basis1;exp1,basis2;exp2,...`
    * @returns
    */
-  toString = () => {
+  toString() {
     return this.#val.map(([basis, exp]) => `${basis};${exp}`).join(',');
-  };
+  }
 
   /**
    * return patent val for given EDO and limit
@@ -105,10 +103,7 @@ class Val {
 
     const pList = getPrimesLte(limit).filter((p) => p <= limit);
 
-    const arr = pList.map((p): [number, number] => [
-      p,
-      Math.round(edo * Math.log2(p)),
-    ]);
+    const arr = pList.map((p): [number, number] => [p, Math.round(edo * Math.log2(p))]);
 
     return new Val(arr);
   }
@@ -132,20 +127,20 @@ class Val {
    * return mutable copy of array
    * @returns
    */
-  getArray = (): [number, number][] => {
+  getArray(): [number, number][] {
     return this.#val.map(([a, b]) => [a, b]);
-  };
+  }
 
-  toJSON = () => {
+  toJSON() {
     return this.#val;
-  };
+  }
 
   /**
    * add two val
    * @param other
    * @returns
    */
-  add = (other: Val) => {
+  add(other: Val) {
     const bases = Val.#getBases(this, other);
     const results: [number, number][] = bases.map((basis) => {
       const exp1 = this.#val.find(([b]) => b === basis)?.at(1) ?? 0;
@@ -154,14 +149,14 @@ class Val {
     });
 
     return new Val(results);
-  };
+  }
 
   /**
    * subtract `other` from `this`
    * @param other
    * @returns
    */
-  subtract = (other: Val) => {
+  subtract(other: Val) {
     const bases = Val.#getBases(this, other);
     const results: [number, number][] = bases.map((basis) => {
       const exp1 = this.#val.find(([b]) => b === basis)?.at(1) ?? 0;
@@ -170,12 +165,7 @@ class Val {
     });
 
     return new Val(results);
-  };
+  }
 }
 
-Object.defineProperty(Val.prototype, Symbol.toStringTag, {
-  value: NAME,
-  enumerable: true,
-});
-
-export { Val };
+__set_tag(Val.prototype, NAME);

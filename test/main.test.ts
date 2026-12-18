@@ -1,10 +1,10 @@
-import { it, expect, describe } from "vite-plus/test";
-import { Monzo, Val, getTemperOutEdos, isTemperedOut } from "../lib/main";
-import type { CommaData } from "../frontend/vite-env";
+import { it, expect, describe } from 'vite-plus/test';
+import { Monzo, Val, getTemperOutEdos, isTemperedOut } from '../lib/index';
+import type { CommaData } from '../frontend/vite-env';
 
-it("generating patent val correctly", () => {
+it('generating patent val correctly', () => {
   const val31edo = Val.patentValFor(31, 19);
-  const check = Val.parse("31,49,72,87,107,115,127,132");
+  const check = Val.parse('31,49,72,87,107,115,127,132');
 
   // console.log('val31edo:', val31edo.toString());
   // console.log('check:', check.toString());
@@ -12,54 +12,54 @@ it("generating patent val correctly", () => {
   expect(Val.isEqual(val31edo, check)).toBe(true);
 });
 
-it("generating monzo correctly", () => {
+it('generating monzo correctly', () => {
   const kleisma = new Monzo([
     [2, -6],
     [3, -5],
     [5, 6],
   ]);
-  const kleisma2 = Monzo.parse("-6,-5,6");
+  const kleisma2 = Monzo.parse('-6,-5,6');
   // console.log('cent1:', cent1);
   // console.log('cent2:', cent2);
 
   expect(Monzo.isEqual(kleisma, kleisma2)).toBe(true);
 });
 
-it("generating monzo correctly 2", () => {
-  const magicComma = Monzo.parse("-10,-1,5");
-  const ratio1 = magicComma.getRatio().join("/");
-  const ratio2 = "3125/3072";
+it('generating monzo correctly 2', () => {
+  const magicComma = Monzo.parse('-10,-1,5');
+  const ratio1 = magicComma.getRatio().join('/');
+  const ratio2 = '3125/3072';
   // console.log('ratio1:', ratio1);
   // console.log('ratio2:', ratio2);
   expect(ratio1).toBe(ratio2);
 });
 
-it("managing empty array as unison", () => {
+it('managing empty array as unison', () => {
   const unison = new Monzo([]);
 
   const conds: boolean[] = [
     unison.getCents() === 0,
-    unison.getRatio().join("/") === "1/1",
+    unison.getRatio().join('/') === '1/1',
     unison.getTenneyHeight() === 0,
     unison.getTENorm() === 0,
-    unison.toString() === "",
+    unison.toString() === '',
   ];
 
   expect(conds.every((c) => c)).toBe(true);
 });
 
-describe("check tempering out Edos", () => {
-  it("Mercator", () => {
-    const mercatorComma = Monzo.parse("-84,53");
+describe('check tempering out Edos', () => {
+  it('Mercator', () => {
+    const mercatorComma = Monzo.parse('-84,53');
     const temperingOutEdos = getTemperOutEdos(1000, mercatorComma);
 
     // console.log('temperingOutEdos:', temperingOutEdos);
     expect(temperingOutEdos.every((edo) => edo % 53 === 0)).toBe(true);
   });
 
-  it("ennealimmal", () => {
-    const ragisma = Monzo.parse("-1,-7,4,1");
-    const breedsma = Monzo.parse("-5,-1,-2,4");
+  it('ennealimmal', () => {
+    const ragisma = Monzo.parse('-1,-7,4,1');
+    const breedsma = Monzo.parse('-5,-1,-2,4');
     const temperingOutEdos = getTemperOutEdos(10000, ragisma, breedsma);
 
     // console.log('temperingOutEdos:', ...temperingOutEdos);
@@ -67,16 +67,16 @@ describe("check tempering out Edos", () => {
   });
 });
 
-describe("detecting tempering out correctly", () => {
+describe('detecting tempering out correctly', () => {
   const val22 = Val.patentValFor(22, 13);
   const val31 = Val.patentValFor(31, 7);
-  const syntonicComma = Monzo.parse("-4,4,-1");
-  const archytasComma = Monzo.parse("6,-2,7:-1");
-  const marvelComma = Monzo.parse("-5,2,2,-1");
+  const syntonicComma = Monzo.parse('-4,4,-1');
+  const archytasComma = Monzo.parse('6,-2,7:-1');
+  const marvelComma = Monzo.parse('-5,2,2,-1');
   // console.log('val22:', val22.getArray());
   // console.log('val31:', val31.getArray());
 
-  it("marvel comma", () => {
+  it('marvel comma', () => {
     expect([val22, val31].every((val) => isTemperedOut(val, marvelComma))).toBe(true);
   });
 
@@ -84,32 +84,32 @@ describe("detecting tempering out correctly", () => {
     expect(isTemperedOut(val22, archytasComma)).toBe(true);
   });
 
-  it("syntonic comma", () => {
+  it('syntonic comma', () => {
     expect(isTemperedOut(val31, syntonicComma)).toBe(true);
   });
 });
 
-it("parse comma list", async () => {
-  const json = (await import("./assets/commas.json")).default;
+it('parse comma list', async () => {
+  const json = (await import('./assets/commas.json')).default;
   const commas = json.commas as unknown as CommaData[];
 
   const mnzs = commas
-    .filter((c) => c.commaType === "rational")
+    .filter((c) => c.commaType === 'rational')
     .map(({ monzo, name }) => [name[0]!, Monzo.parse(monzo)] as const);
 
   const sample = Object.fromEntries(mnzs.slice(0, 10));
-  expect(JSON.stringify(sample)).includes("[");
+  expect(JSON.stringify(sample)).includes('[');
 });
 
-describe("stringify and parse", () => {
-  it("monzo", () => {
-    const mnz = Monzo.parse("-4,4,-1");
+describe('stringify and parse', () => {
+  it('monzo', () => {
+    const mnz = Monzo.parse('-4,4,-1');
     const mnz2 = Monzo.parse(mnz.toString());
 
     expect(Monzo.isEqual(mnz, mnz2)).toBe(true);
   });
 
-  it("val", () => {
+  it('val', () => {
     const val = Val.patentValFor(29, 13);
     const val2 = Val.parse(val.toString());
 

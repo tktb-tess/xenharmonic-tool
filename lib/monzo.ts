@@ -1,4 +1,5 @@
 import { getPrimesLte } from './get_primes_lte';
+import { __set_tag } from './inner';
 import { strictAt } from './strict_at';
 
 function decideLength(i: number) {
@@ -10,15 +11,12 @@ function decideLength(i: number) {
 }
 
 const NAME = 'Monzo';
-declare const __MNZ_BRAND__: unique symbol;
+const __MNZ_BRAND = Symbol('mnz');
 
-interface Monzo {
-  readonly [__MNZ_BRAND__]: unknown;
-}
-
-class Monzo {
+export class Monzo {
   readonly #mnz: readonly (readonly [number, number])[];
   static readonly name = NAME;
+  readonly [__MNZ_BRAND]: typeof __MNZ_BRAND = __MNZ_BRAND;
 
   /**
    * create Monzo
@@ -95,28 +93,28 @@ class Monzo {
    * into string from of `basis1:exp1,basis2:exp2,...`
    * @returns
    */
-  toString = () => {
+  toString() {
     return this.#mnz.map(([basis, exp]) => `${basis}:${exp}`).join(',');
-  };
+  }
 
   /**
    * returns mutable copy of array
    * @returns mutable copy of array
    */
-  getArray = (): [number, number][] => {
+  getArray(): [number, number][] {
     return this.#mnz.map(([basis, exp]) => [basis, exp]);
-  };
+  }
 
-  toJSON = () => {
+  toJSON() {
     return this.#mnz;
-  };
+  }
 
   /**
    * add two monzos
    * @param other
    * @returns
    */
-  add = (other: Monzo) => {
+  add(other: Monzo) {
     const bases = getBases(this, other);
     const results: [number, number][] = bases.map((basis) => {
       const exp1 = this.#mnz.find(([b]) => b === basis)?.at(1) ?? 0;
@@ -125,14 +123,14 @@ class Monzo {
     });
 
     return new Monzo(results);
-  };
+  }
 
   /**
    * subtract `right` from `this`
    * @param right
    * @returns
    */
-  subtract = (right: Monzo) => {
+  subtract(right: Monzo) {
     const bases = getBases(this, right);
     const results: [number, number][] = bases.map((basis) => {
       const exp1 = this.#mnz.find(([b]) => b === basis)?.at(1) ?? 0;
@@ -141,24 +139,24 @@ class Monzo {
     });
 
     return new Monzo(results);
-  };
+  }
 
   /**
    * returns a cent value of an input monzo
    * @returns
    */
-  getCents = () => {
+  getCents() {
     return this.#mnz
       .map(([basis, exp]) => 1200 * exp * Math.log2(basis))
       .reduce((prev, cur) => prev + cur, 0);
-  };
+  }
 
   /**
    * returns a bigint array with length 2 representing a numerator and a denominator of an input monzo ratio
    * @param
    * @returns `[numerator, denominator]`
    */
-  getRatio = (): [bigint, bigint] => {
+  getRatio(): [bigint, bigint] {
     const num = this.#mnz
       .filter(([, exp]) => exp > 0)
       .map(([basis, exp]) => BigInt(basis) ** BigInt(exp))
@@ -170,42 +168,42 @@ class Monzo {
       .reduce((prev, cur) => prev * cur, 1n);
 
     return [num, denom];
-  };
+  }
 
   /**
    * returns a Tenney height of an input monzo
    * @param
    * @returns
    */
-  getTenneyHeight = () => {
+  getTenneyHeight() {
     return this.#mnz
       .map(([basis, exp]) => Math.log2(basis) * Math.abs(exp))
       .reduce((prev, cur) => prev + cur, 0);
-  };
+  }
 
   /**
    * returns Tenney-Euclidean norm of input monzo
    * @param
    * @returns
    */
-  getTENorm = () => {
+  getTENorm() {
     const ms = this.#mnz
       .map(([basis, exp]) => (Math.log2(basis) * exp) ** 2)
       .reduce((prev, cur) => prev + cur, 0);
 
     return Math.sqrt(ms);
-  };
+  }
 
   /**
    * returns Venedetti height of input monzo
    * @param
    * @returns
    */
-  getVenedettiHeight = () => {
+  getVenedettiHeight() {
     return this.#mnz
       .map(([basis, exp]) => BigInt(basis) ** BigInt(Math.abs(exp)))
       .reduce((prev, cur) => prev * cur, 1n);
-  };
+  }
 
   /**
    * returns array of period-separated basis (or null) and monzo vector
@@ -214,14 +212,11 @@ class Monzo {
    * basis: period-separated basis string (if the same as normal basis, will be null) \
    * monzo: monzo vector string
    */
-  getMonzoVector = () => {
+  getMonzoVector() {
     const bases = this.#mnz.map(([b]) => b);
     const values = this.#mnz.map(([, v]) => v);
 
-    const pList = getPrimesLte(decideLength(bases.length)).slice(
-      0,
-      bases.length,
-    );
+    const pList = getPrimesLte(decideLength(bases.length)).slice(0, bases.length);
 
     const vStr = values.length > 0 ? values.join('\x20') : '';
 
@@ -229,7 +224,7 @@ class Monzo {
       basis: isEqualBasis(bases, pList) ? null : `${bases.join('.')}`,
       monzo: `[${vStr}\u27e9`,
     };
-  };
+  }
 
   static isEqual(mnz1: Monzo, mnz2: Monzo) {
     return mnz1.toString() === mnz2.toString();
@@ -238,10 +233,7 @@ class Monzo {
   // static fromRatio: (num: bigint, denom: bigint) => Val;
 }
 
-Object.defineProperty(Monzo.prototype, Symbol.toStringTag, {
-  value: NAME,
-  enumerable: true,
-});
+__set_tag(Monzo.prototype, NAME);
 
 function isEqualBasis(one: number[], another: number[]) {
   if (one.length !== another.length) return false;
@@ -259,5 +251,3 @@ function getBases(...monzos: Monzo[]) {
     .flat();
   return [...new Set(bases_)].sort((a, b) => a - b);
 }
-
-export { Monzo };

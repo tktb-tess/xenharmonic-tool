@@ -1,32 +1,4 @@
 {
-  "compilerOptions": {
-    "target": "es2022",
-    "useDefineForClassFields": true,
-    "module": "esnext",
-    "lib": ["ES2022", "DOM"],
-    "skipLibCheck": true,
-    "types": ["vite/client"],
-    "rootDir": "./lib",
-
-    /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "isolatedModules": true,
-    "moduleDetection": "force",
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    "declarationDir": "./dist/esm",
-    "verbatimModuleSyntax": true,
-
-    /* Linting */
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true,
-    "noImplicitOverride": true,
-    "erasableSyntaxOnly": true,
-    "noUncheckedIndexedAccess": true,
-  },
-  "include": ["lib"]
+  "files": [],
+  "references": [{ "path": "tsconfig.app.json" }, { "path": "tsconfig.node.json" }]
 }
