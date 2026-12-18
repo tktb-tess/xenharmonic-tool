@@ -20,8 +20,8 @@
   "browser": "./dist/iife/index.iife.js",
   "exports": {
     ".": {
-      "import": "./dist/esm/main.js",
-      "types": "./dist/esm/main.d.ts"
+      "import": "./dist/esm/index.js",
+      "types": "./dist/esm/index.d.ts"
     },
     "./val": {
       "import": "./dist/esm/val.js",
