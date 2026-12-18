@@ -41,24 +41,25 @@
     }
   },
   "scripts": {
-    "dev": "vite",
-    "build:esm": "vite build",
-    "build:iife": "vite build --config vite.config.iife.ts",
+    "dev": "vp dev",
+    "build:esm": "vp build",
+    "build:iife": "vp build --config vite.config.iife.ts",
     "build": "pnpm build:esm && pnpm build:iife",
-    "test": "vitest --run"
+    "test": "vp test --run"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.5",
     "typescript": "^6.0.3",
     "unplugin-dts": "1.1.2",
-    "vite": "^8.3.4",
-    "vitest": "^5.0.5"
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "11.28.6",
+      "version": "12.29.0",
       "onFail": "download"
     }
-  }
+  },
+  "packageManager": "pnpm@12.29.0"
 }

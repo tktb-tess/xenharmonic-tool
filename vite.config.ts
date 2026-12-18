@@ -1,9 +1,8 @@
-/// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
-import { resolve } from 'node:path';
-import dts from 'unplugin-dts/vite';
+import { defineConfig } from "vite-plus";
+import { resolve } from "node:path";
+import dts from "unplugin-dts/vite";
 
-const names = ['monzo', 'val', 'util', 'main'];
+const names = ["monzo", "val", "util", "main"];
 
 export default defineConfig({
   plugins: [dts()],
@@ -12,13 +11,11 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: names.map((name) =>
-        resolve(import.meta.dirname, `./lib/${name}.ts`),
-      ),
+      entry: names.map((name) => resolve(import.meta.dirname, `./lib/${name}.ts`)),
       fileName: (_, fileName) => `${fileName}.js`,
-      formats: ['es'],
+      formats: ["es"],
     },
-    outDir: 'dist/esm',
+    outDir: "dist/esm",
   },
   test: {
     testTimeout: 30000,
