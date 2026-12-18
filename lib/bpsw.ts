@@ -123,12 +123,7 @@ function div2Mod(x: bigint, n: bigint) {
   return (x & 1n) === 1n ? residue((x + n) >> 1n, n) : residue(x >> 1n, n);
 }
 
-function UVSubscript(
-  k: bigint,
-  n: bigint,
-  P: bigint,
-  D: bigint,
-): [bigint, bigint] {
+function UVSubscript(k: bigint, n: bigint, P: bigint, D: bigint): [bigint, bigint] {
   let U = 1n;
   let V = P;
   const digits = k.toString(2).slice(1);

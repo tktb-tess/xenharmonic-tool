@@ -26,8 +26,8 @@ const formatCents = (cents: number) => {
 
   const regex = /(?<m>\d\.\d*)e\+?(?<e>-?\d+)/;
   const groups = regex.exec(cents.toExponential(5))?.groups;
-  const m = groups?.m;
-  const e = groups?.e;
+  const m = groups?.['m'];
+  const e = groups?.['e'];
 
   if (!m || !e) {
     throw Error(`unexpected: ${cents.toExponential(5)}`);
@@ -42,7 +42,7 @@ const rows = mnzs.map(({ name, monzo }) => {
   const centsTd = document.createElement('td');
   const mnzvTd = document.createElement('td');
   const mnzbTd = document.createElement('td');
-  nameTd.textContent = name;
+  nameTd.textContent = name ?? null;
   const cents = monzo.getCents();
   const centsStr = formatCents(cents);
   centsTd.innerHTML = `${centsStr} cents`;

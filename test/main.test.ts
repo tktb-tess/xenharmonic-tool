@@ -1,5 +1,5 @@
-import { it, expect, describe } from 'vitest';
-import { Monzo, Val, getTemperOutEdos, isTemperedOut } from '../lib/main';
+import { it, expect, describe } from 'vite-plus/test';
+import { Monzo, Val, getTemperOutEdos, isTemperedOut } from '../lib/index';
 import type { CommaData } from '../frontend/vite-env';
 
 it('generating patent val correctly', () => {
@@ -77,9 +77,7 @@ describe('detecting tempering out correctly', () => {
   // console.log('val31:', val31.getArray());
 
   it('marvel comma', () => {
-    expect([val22, val31].every((val) => isTemperedOut(val, marvelComma))).toBe(
-      true,
-    );
+    expect([val22, val31].every((val) => isTemperedOut(val, marvelComma))).toBe(true);
   });
 
   it("Archytas' comma", () => {

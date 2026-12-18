@@ -2,30 +2,26 @@
   "name": "@tktb-tess/xenharmonic-tool",
   "version": "0.6.1",
   "description": "Functions and data in Xenharmonic theory",
-  "author": "Tessyrrhaqt",
-  "license": "MIT",
-  "type": "module",
-  "files": [
-    "dist"
-  ],
   "keywords": [
-    "xenharmonic",
-    "microtonal"
+    "microtonal",
+    "xenharmonic"
   ],
-  "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
-  },
+  "homepage": "https://github.com/tktb-tess/xenharmonic-tool/blob/main/README.md",
+  "license": "MIT",
+  "author": "Tessyrrhaqt",
   "repository": {
     "type": "git",
     "url": "https://github.com/tktb-tess/xenharmonic-tool.git"
   },
-  "homepage": "https://github.com/tktb-tess/xenharmonic-tool/blob/main/README.md",
-  "browser": "./dist/iife/bundle.min.js",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "browser": "./dist/iife/index.iife.js",
   "exports": {
     ".": {
-      "import": "./dist/esm/main.js",
-      "types": "./dist/esm/main.d.ts"
+      "import": "./dist/esm/index.js",
+      "types": "./dist/esm/index.d.ts"
     },
     "./val": {
       "import": "./dist/esm/val.js",
@@ -41,24 +37,28 @@
     }
   },
   "scripts": {
-    "dev": "vite",
-    "build:esm": "vite build",
-    "build:iife": "vite build --config vite.config.iife.ts",
+    "dev": "vp dev",
+    "build:esm": "AKN_BUILD_FORMAT=esm vp pack",
+    "build:iife": "AKN_BUILD_FORMAT=iife vp pack",
     "build": "pnpm build:esm && pnpm build:iife",
-    "test": "vitest --run"
+    "test": "vp test"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
-    "typescript": "^6.0.3",
-    "unplugin-dts": "1.1.2",
-    "vite": "^8.3.4",
-    "vitest": "^5.0.5"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "11.28.6",
+      "version": "12.29.0",
       "onFail": "download"
     }
-  }
+  },
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
+  },
+  "packageManager": "pnpm@12.29.0"
 }
