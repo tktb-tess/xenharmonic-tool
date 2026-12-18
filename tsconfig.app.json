@@ -27,5 +27,5 @@
     "noPropertyAccessFromIndexSignature": true,
     "exactOptionalPropertyTypes": true
   },
-  "include": ["lib"]
+  "include": ["lib", "frontend"]
 }
