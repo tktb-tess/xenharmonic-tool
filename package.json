@@ -46,7 +46,8 @@
     "build:iife": "AKN_FORMAT_IIFE=1 vp pack",
     "build": "pnpm build:esm && pnpm build:iife",
     "test": "vp test",
-    "check": "tsc && vp lint"
+    "check": "tsc && vp lint",
+    "prepublishOnly": "pnpm run build"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
