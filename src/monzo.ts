@@ -2,13 +2,13 @@ import { getPrimesLte } from './get_primes_lte';
 import { __set_tag } from './inner';
 import { strictAt } from './strict_at';
 
-function decideLength(i: number) {
+const decideLength = (i: number) => {
   if (i === 0) return 0;
   if (i < 4) {
     return i + 2;
   }
   return Math.ceil(i * (Math.log(i) + Math.log(Math.log(i))));
-}
+};
 
 const NAME = 'Monzo';
 const __MNZ_BRAND = Symbol('mnz');
@@ -235,19 +235,19 @@ export class Monzo {
 
 __set_tag(Monzo.prototype, NAME);
 
-function isEqualBasis(one: number[], another: number[]) {
+const isEqualBasis = (one: number[], another: number[]) => {
   if (one.length !== another.length) return false;
   const { length } = one;
   for (let i = 0; i < length; i++) {
     if (one[i] !== another[i]) return false;
   }
   return true;
-}
+};
 
-function getBases(...monzos: Monzo[]) {
+const getBases = (...monzos: Monzo[]) => {
   const bases_ = monzos
     .map((m) => m.getArray())
     .map((m) => m.map(([b]) => b))
     .flat();
   return [...new Set(bases_)].sort((a, b) => a - b);
-}
+};

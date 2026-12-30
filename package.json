@@ -37,6 +37,9 @@
     },
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "vp dev",
     "build:esm": "vp pack",
