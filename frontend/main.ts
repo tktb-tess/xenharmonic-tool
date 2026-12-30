@@ -67,8 +67,8 @@ if (!(app instanceof HTMLDivElement)) {
 app.append(table);
 
 const o = {
-  ...Monzo,
-  ...Val,
+  Monzo,
+  Val,
   ...Util,
   __proto__: null,
   [Symbol.toStringTag]: 'XenTool',
