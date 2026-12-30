@@ -34,25 +34,30 @@
     "./util": {
       "import": "./dist/esm/util.js",
       "types": "./dist/esm/util.d.ts"
-    }
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "dev": "vp dev",
-    "build:esm": "AKN_BUILD_FORMAT=esm vp pack",
-    "build:iife": "AKN_BUILD_FORMAT=iife vp pack",
+    "build:esm": "vp pack",
+    "build:iife": "AKN_FORMAT_IIFE=1 vp pack",
     "build": "pnpm build:esm && pnpm build:iife",
-    "test": "vp test"
+    "test": "vp test",
+    "check": "tsc && vp lint"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.29.0",
+      "version": "12.30.1",
       "onFail": "download"
     }
   },
@@ -60,5 +65,5 @@
     "node": ">=22",
     "pnpm": ">=10"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }

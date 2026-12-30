@@ -1,10 +1,10 @@
-function residue(n: bigint, modulo: bigint): bigint {
+const residue = (n: bigint, modulo: bigint): bigint => {
   if (modulo < 0n) modulo *= -1n;
   const ans = n % modulo;
   return ans < 0n ? ans + modulo : ans;
-}
+};
 
-function modPow(base: bigint, power: bigint, mod: bigint) {
+const modPow = (base: bigint, power: bigint, mod: bigint) => {
   if (mod < 1n) throw RangeError('`mod` must be positive');
   if (power < 0n) throw RangeError('`power` must not be negative');
 
@@ -22,9 +22,9 @@ function modPow(base: bigint, power: bigint, mod: bigint) {
     power >>= 1n;
   }
   return result;
-}
+};
 
-function jacobiSymbol(a: bigint, n: bigint) {
+const jacobiSymbol = (a: bigint, n: bigint) => {
   if (n < 1n || n % 2n === 0n) {
     throw RangeError('`n` is out of range');
   }
@@ -52,9 +52,9 @@ function jacobiSymbol(a: bigint, n: bigint) {
   }
 
   return n === 1n ? result : 0n;
-}
+};
 
-function isSquare(n: bigint) {
+const isSquare = (n: bigint) => {
   if (n < 0n) return false;
   if (n === 0n) return true;
   let x = 1n;
@@ -69,7 +69,7 @@ function isSquare(n: bigint) {
     }
   }
   return n === x ** 2n || n === (x + 1n) ** 2n;
-}
+};
 
 /*
  * translated from python codes in
@@ -77,7 +77,7 @@ function isSquare(n: bigint) {
  *
  */
 
-function millerRabin(n: bigint) {
+const millerRabin = (n: bigint) => {
   if (n <= 1n) return false;
   if (n % 2n === 0n) return n === 2n;
   let d_ = n - 1n;
@@ -99,9 +99,9 @@ function millerRabin(n: bigint) {
     y = (y * y) % n;
   }
   return false;
-}
+};
 
-function DChooser(n: bigint): [bigint, bigint] {
+const DChooser = (n: bigint): [bigint, bigint] => {
   let D = 5n;
   let j = jacobiSymbol(D, n);
 
@@ -117,13 +117,13 @@ function DChooser(n: bigint): [bigint, bigint] {
     j = jacobiSymbol(D, n);
   }
   return [D, j];
-}
+};
 
-function div2Mod(x: bigint, n: bigint) {
+const div2Mod = (x: bigint, n: bigint) => {
   return (x & 1n) === 1n ? residue((x + n) >> 1n, n) : residue(x >> 1n, n);
-}
+};
 
-function UVSubscript(k: bigint, n: bigint, P: bigint, D: bigint): [bigint, bigint] {
+const UVSubscript = (k: bigint, n: bigint, P: bigint, D: bigint): [bigint, bigint] => {
   let U = 1n;
   let V = P;
   const digits = k.toString(2).slice(1);
@@ -137,9 +137,9 @@ function UVSubscript(k: bigint, n: bigint, P: bigint, D: bigint): [bigint, bigin
   }
 
   return [U, V];
-}
+};
 
-function strongLucas(n: bigint, D: bigint, P: bigint, Q: bigint) {
+const strongLucas = (n: bigint, D: bigint, P: bigint, Q: bigint) => {
   if (n % 2n !== 1n) {
     throw RangeError('`n` must be odd');
   }
@@ -169,9 +169,9 @@ function strongLucas(n: bigint, D: bigint, P: bigint, Q: bigint) {
     Q = modPow(Q, 2n, n);
   }
   return false;
-}
+};
 
-export function bailliePSW(n: bigint): boolean {
+export const bailliePSW = (n: bigint): boolean => {
   if (n <= 1n) return false;
   if (n % 2n === 0n) return n === 2n;
 
@@ -246,4 +246,4 @@ export function bailliePSW(n: bigint): boolean {
 
   const Q = (1n - D) / 4n;
   return strongLucas(n, D, 1n, Q);
-}
+};
