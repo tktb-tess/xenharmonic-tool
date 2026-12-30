@@ -1,7 +1,6 @@
 import './main.css';
-import { Monzo } from '@tktb-tess/xenharmonic-tool/monzo';
-import { Val } from '@tktb-tess/xenharmonic-tool/val';
-import * as Util from '@tktb-tess/xenharmonic-tool/util';
+import { Monzo, Val } from '../src/index';
+import * as Util from '../src/util';
 import type { Commas } from './vite-env';
 
 console.log('Monzo', Monzo);

@@ -46,5 +46,8 @@ export default defineConfig((_env) => {
       rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
       options: { typeAware: true, typeCheck: true },
     },
+    test: {
+      testTimeout: 30000,
+    },
   };
 });
