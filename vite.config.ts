@@ -1,56 +1,50 @@
-import { defineConfig, type UserConfig } from 'vite-plus';
+import { defineConfig } from 'vite-plus';
 import type { PackUserConfig } from 'vite-plus/pack';
 
-const names: readonly string[] = ['monzo', 'val', 'util', 'index'];
+const fileEntries: readonly string[] = ['monzo', 'val', 'util', 'index'];
 
-const getFormat = (): 'esm' | 'iife' => {
-  const format = process.env['AKN_BUILD_FORMAT'];
-  return format === 'iife' ? 'iife' : 'esm';
+const getFormatConfig = (): PackUserConfig => {
+  const format = process.env['AKN_FORMAT_IIFE'] ? 'iife' : 'esm';
+
+  if (format === 'esm') {
+    return {
+      format,
+      entry: fileEntries.map((name) => `src/${name}.ts`),
+      outDir: 'dist/esm',
+      platform: 'neutral',
+    };
+  } else {
+    return {
+      format,
+      entry: 'src/index.ts',
+      outDir: 'dist/iife',
+      minify: true,
+      platform: 'browser',
+      outputOptions: { name: 'XenTool' },
+    };
+  }
 };
 
-export default defineConfig((_env): UserConfig => {
-  const format = getFormat();
+export default defineConfig((_env) => {
+  const conf = getFormatConfig();
 
-  const common: PackUserConfig = {
-    tsconfig: './tsconfig.app.json',
-    dts: true,
-    minify: true,
-    format,
+  return {
+    pack: {
+      ...conf,
+      dts: { generator: 'tsrs' },
+    },
+
+    fmt: {
+      ignorePatterns: ['pnpm-lock.yaml'],
+      useTabs: false,
+      tabWidth: 2,
+      singleQuote: true,
+      sortPackageJson: true,
+    },
+    lint: {
+      jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+      rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
+      options: { typeAware: true, typeCheck: true },
+    },
   };
-
-  switch (format) {
-    case 'esm': {
-      return {
-        server: { port: 8000 },
-        pack: {
-          ...common,
-          platform: 'neutral',
-          entry: names.map((name) => `lib/${name}.ts`),
-          outDir: 'dist/esm',
-        },
-        fmt: {
-          useTabs: false,
-          tabWidth: 2,
-          singleQuote: true,
-          sortPackageJson: true,
-          ignorePatterns: [],
-        },
-      };
-    }
-    case 'iife': {
-      return {
-        pack: {
-          ...common,
-          format: 'iife',
-          platform: 'browser',
-          entry: 'lib/index.ts',
-          outDir: 'dist/iife',
-          outputOptions: {
-            codeSplitting: false,
-            name: 'XenTool',
-          },
-        },
-      };
-    }
-  }
 });
